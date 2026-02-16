@@ -35,11 +35,13 @@ def load_questions(filename: str = "questions.json") -> List[Question]:
 
     questions = []
     for item in data:
+        explanation = item.get("explanation", "")
         q = Question(
             question=item["question"],
             options=item["options"],
             correct=item["correct"],
-            difficulty=item["difficulty"]
+            difficulty=item["difficulty"],
+            explanation=explanation
         )
         questions.append(q)
 
